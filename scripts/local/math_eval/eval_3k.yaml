@@ -1,0 +1,19 @@
+# Four extra math sets (Qwen2.5-Math evaluation data, converted by data/math-eval): non-thinking, T 1.0 / top-p 0.95,
+# Prompts with prompt + 3072 >= 4096 tokens (Qwen2.5-Math tokenizer) are dropped (*.ctx4k.jsonl).
+# boxed answer graded by rm_type math (the training grader). AMC23 (40 problems) 16 samples, the rest 1. Responses <= 3072.
+eval:
+  defaults:
+    input_key: prompt
+    label_key: label
+    apply_chat_template: true
+    apply_chat_template_kwargs:
+      enable_thinking: false
+    rm_type: math
+    temperature: 1.0
+    top_p: 0.95
+    top_k: -1
+  datasets:
+    - {name: amc23, path: data/math-eval/amc23.ctx4k.jsonl, n_samples_per_eval_prompt: 16, max_response_len: 3072}
+    - {name: minerva_math, path: data/math-eval/minerva_math.ctx4k.jsonl, n_samples_per_eval_prompt: 1, max_response_len: 3072}
+    - {name: olympiadbench, path: data/math-eval/olympiadbench.ctx4k.jsonl, n_samples_per_eval_prompt: 1, max_response_len: 3072}
+    - {name: college_math, path: data/math-eval/college_math.ctx4k.jsonl, n_samples_per_eval_prompt: 1, max_response_len: 3072}

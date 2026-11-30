@@ -1,0 +1,20 @@
+# Greedy decoding (temperature 0, top-k 1), one sample per problem, non-thinking, graded by rm_type math (the training grader).
+# MATH-500 and AIME 2025 (training-time eval data) plus the math-4 sets. Responses <= 16384.
+eval:
+  defaults:
+    input_key: prompt
+    label_key: label
+    apply_chat_template: true
+    apply_chat_template_kwargs:
+      enable_thinking: false
+    rm_type: math
+    temperature: 0.0
+    top_p: 1.0
+    top_k: 1
+  datasets:
+    - {name: math500, path: data/MATH-500/math-500-opsd.jsonl, n_samples_per_eval_prompt: 1, max_response_len: 16384}
+    - {name: aime2025, path: data/aime-2025/aime-2025.jsonl, n_samples_per_eval_prompt: 1, max_response_len: 16384}
+    - {name: amc23, path: data/math-eval/amc23.jsonl, n_samples_per_eval_prompt: 1, max_response_len: 16384}
+    - {name: minerva_math, path: data/math-eval/minerva_math.jsonl, n_samples_per_eval_prompt: 1, max_response_len: 16384}
+    - {name: olympiadbench, path: data/math-eval/olympiadbench.jsonl, n_samples_per_eval_prompt: 1, max_response_len: 16384}
+    - {name: college_math, path: data/math-eval/college_math.jsonl, n_samples_per_eval_prompt: 1, max_response_len: 16384}

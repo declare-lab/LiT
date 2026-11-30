@@ -1,0 +1,16 @@
+eval:
+  defaults:
+    input_key: prompt
+    label_key: label
+    apply_chat_template: true
+    apply_chat_template_kwargs:
+      enable_thinking: true
+    rm_type: math
+    temperature: 1.0
+    top_p: 0.95
+    top_k: -1
+  datasets:
+  - name: aime2025
+    path: data/aime-2025/aime-2025.jsonl
+    n_samples_per_eval_prompt: 16
+    max_response_len: 40000

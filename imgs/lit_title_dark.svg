@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 216" width="960" height="216" role="img" aria-label="LiT: Towards Efficient Training for Continual Learning Intelligence">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="6" y="6" width="948" height="204" rx="22" ry="22"/>
+    </clipPath>
+
+    <!-- Warm deep bronze-charcoal base gradient for dark mode -->
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191610"/>
+      <stop offset="50%" stop-color="#272013"/>
+      <stop offset="100%" stop-color="#17140E"/>
+    </linearGradient>
+
+    <!-- Dreamy golden mist gradients -->
+    <radialGradient id="goldCloudLeft" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E6BA56" stop-opacity="0.40"/>
+      <stop offset="55%" stop-color="#C29032" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#191610" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="goldCloudRight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D9A842" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#B58328" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#191610" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="champagneGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7DC94" stop-opacity="0.30"/>
+      <stop offset="48%" stop-color="#D5A645" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#191610" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="silkVeil" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#E5B854" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#E8BE60" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FCEBB8" stop-opacity="0.34"/>
+      <stop offset="78%" stop-color="#DFAF4C" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#E5B854" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="topSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEBB5" stop-opacity="0.10"/>
+      <stop offset="40%" stop-color="#FFEBB5" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <linearGradient id="cardBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBC874" stop-opacity="0.50"/>
+      <stop offset="50%" stop-color="#B88B32" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E5BF66" stop-opacity="0.48"/>
+    </linearGradient>
+
+    <filter id="heavyMist" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="veilMist" x="-20%" y="-80%" width="140%" height="260%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="bokehSoft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <filter id="sparkleSoft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+  </defs>
+
+  <!-- Dreamy golden hazy background card -->
+  <g clip-path="url(#cardClip)">
+    <rect x="6" y="6" width="948" height="204" fill="url(#cardBg)"/>
+
+    <!-- Layered painterly golden mist clouds -->
+    <ellipse cx="185" cy="48" rx="280" ry="125" fill="url(#goldCloudLeft)" filter="url(#heavyMist)"/>
+    <ellipse cx="785" cy="172" rx="290" ry="130" fill="url(#goldCloudRight)" filter="url(#heavyMist)"/>
+    <ellipse cx="490" cy="128" rx="340" ry="110" fill="url(#champagneGlow)" filter="url(#heavyMist)"/>
+    <ellipse cx="760" cy="36" rx="210" ry="95" fill="url(#champagneGlow)" opacity="0.65" filter="url(#heavyMist)"/>
+
+    <!-- Silky golden mist waves drifting across the backdrop -->
+    <path d="M -20 154 C 190 74, 380 186, 600 96 C 745 38, 865 112, 980 78"
+          fill="none" stroke="url(#silkVeil)" stroke-width="46" stroke-linecap="round" filter="url(#veilMist)"/>
+    <path d="M -10 68 C 220 136, 460 32, 710 132 C 820 174, 905 130, 980 144"
+          fill="none" stroke="url(#silkVeil)" stroke-width="32" stroke-linecap="round" opacity="0.7" filter="url(#veilMist)"/>
+
+    <!-- Dreamy diffused bokeh orbs -->
+    <circle cx="132" cy="146" r="36" fill="#F3CE74" opacity="0.22" filter="url(#bokehSoft)"/>
+    <circle cx="246" cy="54" r="26" fill="#FCEBB8" opacity="0.24" filter="url(#bokehSoft)"/>
+    <circle cx="718" cy="52" r="34" fill="#F0C86B" opacity="0.20" filter="url(#bokehSoft)"/>
+    <circle cx="842" cy="122" r="40" fill="#FFEBA8" opacity="0.22" filter="url(#bokehSoft)"/>
+    <circle cx="386" cy="176" r="28" fill="#FBE8B2" opacity="0.20" filter="url(#bokehSoft)"/>
+
+    <!-- Delicate floating golden light motes -->
+    <circle cx="96" cy="76" r="2.6" fill="#F4D382" opacity="0.55" filter="url(#sparkleSoft)"/>
+    <circle cx="174" cy="164" r="3.0" fill="#FFF6D6" opacity="0.62" filter="url(#sparkleSoft)"/>
+    <circle cx="312" cy="40" r="2.2" fill="#ECC56A" opacity="0.58" filter="url(#sparkleSoft)"/>
+    <circle cx="654" cy="172" r="2.8" fill="#FFF3CC" opacity="0.60" filter="url(#sparkleSoft)"/>
+    <circle cx="792" cy="64" r="2.4" fill="#F2CF7B" opacity="0.56" filter="url(#sparkleSoft)"/>
+    <circle cx="886" cy="156" r="2.5" fill="#E8BE62" opacity="0.52" filter="url(#sparkleSoft)"/>
+
+    <rect x="6" y="6" width="948" height="204" fill="url(#topSheen)"/>
+  </g>
+
+  <!-- Subtle luminous gold border -->
+  <rect x="6" y="6" width="948" height="204" rx="22" ry="22" fill="none" stroke="url(#cardBorder)" stroke-width="1.4"/>
+
+  <!-- Clean, crisp light ink title (no effect on text) -->
+  <text x="480" y="96"
+        text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="38"
+        font-weight="700"
+        letter-spacing="0.2"
+        fill="#F7F3EA">LiT: Towards Efficient Training for</text>
+  <text x="480" y="148"
+        text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="38"
+        font-weight="700"
+        letter-spacing="0.2"
+        fill="#F7F3EA">Continual Learning Intelligence</text>
+</svg>

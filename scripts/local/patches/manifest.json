@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Megatron-LM",
+    "revision": "1dcf0dafa884ad52ffb243625717a3471643e087",
+    "patch": "Megatron-LM.patch",
+    "sha256": "89300998f14c54d682fa5dd23c4a897c670dab7b3031d5efd2fbad803f177eda",
+    "new_files": []
+  },
+  {
+    "name": "sglang",
+    "revision": "0b3bb0cbe31873994c9f989fddfe2f87ca839fdd",
+    "patch": "sglang.patch",
+    "sha256": "de418b1b1651b0da06b8938d577743e5b8986af6d3400538e2660408d4999e82",
+    "new_files": [
+      "python/sglang/jit_kernel/glm5_router_gemm.py",
+      "python/sglang/jit_kernel/tests/test_glm5_router_gemm.py",
+      "python/sglang/srt/weight_sync/local_checkpoint.py",
+      "test/registered/moe/test_deepep_ll_prefill_staging.py"
+    ]
+  }
+]

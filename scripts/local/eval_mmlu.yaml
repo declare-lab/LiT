@@ -1,0 +1,19 @@
+# MMLU-1000 (cais/mmlu test, 1,000 of 14,042 questions sampled per subject; scripts/local/prepare_mmlu.py), same sampling as eval_default.yaml:
+# non-thinking, T=1.0, top-p 0.95, 1 sample. Graded as boxed_gpqa (option letter inside \boxed{}).
+eval:
+  defaults:
+    input_key: prompt
+    label_key: label
+    metadata_key: metadata
+    apply_chat_template: true
+    apply_chat_template_kwargs:
+      enable_thinking: false
+    temperature: 1.0
+    top_p: 0.95
+    top_k: -1
+  datasets:
+    - name: mmlu
+      path: data/mmlu/mmlu-test-1000.jsonl
+      rm_type: boxed_gpqa
+      n_samples_per_eval_prompt: 1
+      max_response_len: 4096

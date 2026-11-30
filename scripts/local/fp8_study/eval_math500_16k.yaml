@@ -1,0 +1,17 @@
+# MATH-500 only, same sampling as scripts/local/eval_default.yaml (16k, T=1.0, top-p 0.95, 1 sample).
+eval:
+  defaults:
+    input_key: prompt
+    label_key: label
+    apply_chat_template: true
+    apply_chat_template_kwargs:
+      enable_thinking: false
+    rm_type: math
+    temperature: 1.0
+    top_p: 0.95
+    top_k: -1
+  datasets:
+    - name: math500
+      path: data/MATH-500/math-500-opsd.jsonl
+      n_samples_per_eval_prompt: 1
+      max_response_len: 16384

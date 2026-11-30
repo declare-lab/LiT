@@ -1,0 +1,17 @@
+eval:
+  defaults:
+    input_key: prompt
+    label_key: label
+    apply_chat_template: true
+    rm_type: deepscaler
+    max_response_len: 40000
+    temperature: 1.0
+    top_p: 1.0
+    top_k: -1
+  datasets:
+    - name: math500
+      path: data/MATH-500/math-500.jsonl
+      n_samples_per_eval_prompt: 1
+    - name: aime2024
+      path: data/aime-2024/aime-2024.jsonl
+      n_samples_per_eval_prompt: 16

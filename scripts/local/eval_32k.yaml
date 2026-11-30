@@ -1,0 +1,22 @@
+# Default evaluation since 2026-10-10: non-thinking, temperature 1.0 / top-p 0.95
+# (OPSD/U-OPSD protocol). MATH-500 pass@1 (1 sample), AIME 2025 16 samples; both capped at 32k (Qwen3-4B-Instruct-2507: 9% of AIME25 base answers exceed 16k).
+eval:
+  defaults:
+    input_key: prompt
+    label_key: label
+    apply_chat_template: true
+    apply_chat_template_kwargs:
+      enable_thinking: false
+    rm_type: math
+    temperature: 1.0
+    top_p: 0.95
+    top_k: -1
+  datasets:
+    - name: math500
+      path: data/MATH-500/math-500-opsd.jsonl
+      n_samples_per_eval_prompt: 1
+      max_response_len: 32768
+    - name: aime2025
+      path: data/aime-2025/aime-2025.jsonl
+      n_samples_per_eval_prompt: 16
+      max_response_len: 32768
