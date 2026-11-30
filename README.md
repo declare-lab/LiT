@@ -114,12 +114,12 @@ Average accuracy across 6 mathematical reasoning benchmarks (**MATH500**, **AIME
 | **Qwen3.5-9B** | GRPO | 60.96 | 64.29 | 64.82 | **65.39** |
 | | DAPO | 60.96 | 67.86 | 63.98 | **69.33** |
 
-#### Single-GPU 24GB RTX 4090 RL (Qwen3-4B, 0.05% / 1.82M params, 8k rollout)
+#### Single-GPU 24GB RTX 4090D RL (Qwen3-4B, 0.05% / 1.82M params, 8k rollout)
 
 | Method | MATH500 | AIME25 | AMC23 | Minerva | OlympiadBench | College Math | **Avg.** |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Vanilla | 50.00 | 3.75 | 32.66 | 16.54 | 24.74 | 28.18 | 25.98 |
-| **LiT (1× RTX 4090)** | **78.20** | **15.21** | **51.88** | **27.94** | **39.11** | **40.10** | **42.07** *(+16.09)* |
+| **LiT (1× RTX 4090D)** | **78.20** | **15.21** | **51.88** | **27.94** | **39.11** | **40.10** | **42.07** *(+16.09)* |
 
 ---
 
@@ -148,7 +148,7 @@ slime/
 │       ├── trace_pipeline/             # TRACE sequential, merging, general/safety & SimpleQA
 │       ├── continual/                  # TRACE data prep, sequential runner & scoring tools
 │       ├── scale_study/                # GRPO & DAPO RL launchers across model scales
-│       ├── fp8_study/                  # Single-GPU 24GB RTX 4090 FP8/W8A16 RL scripts
+│       ├── fp8_study/                  # Single-GPU 24GB RTX 4090D FP8/W8A16 RL scripts
 │       ├── math_eval/                  # 6-benchmark mathematical reasoning evaluation
 │       ├── general_eval/               # IFEval, HumanEval, MMLU & safety evaluation
 │       └── analysis_suite/             # Parameter-budget scaling & update-geometry analysis
@@ -169,7 +169,7 @@ slime/
 | Component | Recommendation |
 | --- | --- |
 | Python | 3.12 |
-| GPU | NVIDIA GPU (80GB+ GPUs for multi-GPU runs; single 24GB RTX 4090 for 4B low-memory RL) |
+| GPU | NVIDIA GPU (80GB+ GPUs for multi-GPU runs; single 24GB RTX 4090D for 4B low-memory RL) |
 | CUDA / PyTorch | CUDA 12.9, PyTorch `2.11.0+cu129`, Transformer Engine `2.16.1` |
 | Package manager | `uv` |
 
@@ -261,7 +261,7 @@ Enable LiT on any slime Megatron training command via the `--delta-rl-*` flags:
 | `--delta-rl-backend` | `compact-h2` | Custom Triton SDDMM gradient kernel (`compact-h2`) or chunked `dense-gather`. |
 | `--delta-rl-target-modules` | all linear projections | Attention/MLP projections (automatically includes Gated DeltaNet on Qwen3.5). |
 | `--delta-rl-layers` | all | Optional subset of decoder layers (e.g., `10-23` or `0-23,32-35`). |
-| `--delta-rl-fp8-base` | `False` | Store frozen base weights in blockwise FP8 (enables W8A16 on 24GB RTX 4090). |
+| `--delta-rl-fp8-base` | `False` | Store frozen base weights in blockwise FP8 (enables W8A16 on 24GB RTX 4090D). |
 | `--delta-rl-output-chunk-size` | `0` | Project hidden states to vocabulary in chunks of $N$ tokens to avoid `[T, V]` logits. |
 
 ---
@@ -326,7 +326,7 @@ NOKL=1 LR_SET=2e-6 DAPO_OVERLONG_BUFFER_FRACTION=0.2 \
   bash scripts/local/scale_study/run.sh 0,1,2,3 0 qwen3.5-9b full dapo
 ```
 
-### 3. Single-GPU 24GB RTX 4090 RL
+### 3. Single-GPU 24GB RTX 4090D RL
 
 Convert the base model to blockwise FP8 for SGLang rollout, then train Qwen3-4B with LiT (`ρ = 0.05%` / ~1.82M trainable parameters, W8A16 FP8 base storage, chunked output log-probs, trainer offloading, 8,192 max rollout length, ~20.8 GiB peak VRAM):
 
