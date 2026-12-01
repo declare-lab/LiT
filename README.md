@@ -375,10 +375,14 @@ python scripts/local/continual/score_trace.py runs/<RUN_NAME>/eval
 If you find **LiT** useful in your research, please kindly cite as:
 
 ```bibtex
-@misc{lei2026lit,
-  title  = {LiT: Towards Efficient Training for Continual Learning Intelligence},
-  author = {Jingdi Lei and Di Zhang and Zhanqiu Zhang and Yiwen Guo and Soujanya Poria},
-  year   = {2026}
+@misc{lei2026litefficienttrainingcontinual,
+      title={LiT: Towards Efficient Training for Continual Learning Intelligence}, 
+      author={Jingdi Lei and Di Zhang and Zhanqiu Zhang and Yiwen Guo and Soujanya Poria},
+      year={2026},
+      eprint={2611.41224},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2611.41224}, 
 }
 ```
 
