@@ -7,6 +7,8 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2611.41224"><img alt="arXiv:2611.41224" src="https://img.shields.io/badge/arXiv-2611.41224-b31b1b?style=flat-square&logo=arxiv&logoColor=white"></a>
+  <a href="https://huggingface.co/papers/2611.41224"><img alt="Hugging Face Paper" src="https://img.shields.io/badge/Hugging_Face-Paper-FFD21E?style=flat-square&logo=huggingface&logoColor=FFD21E"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache_2.0-2ea44f?style=flat-square"></a>
 </p>
 
